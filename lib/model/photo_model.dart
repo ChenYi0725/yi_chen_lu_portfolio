@@ -1,5 +1,7 @@
 class Photo {
   final String coverImagePath;
+  final String? coverThumbnailUrl;
+  final List<String> contentThumbnails;
   final String title;
   final String description;
 
@@ -9,6 +11,8 @@ class Photo {
 
   Photo({
     required this.coverImagePath,
+    this.coverThumbnailUrl,
+    this.contentThumbnails = const [],
     required this.title,
     required this.description,
     List<String>? contentImages,

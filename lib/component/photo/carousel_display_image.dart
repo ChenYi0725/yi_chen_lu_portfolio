@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'portfolio_image.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:yi_chen_lu_protfolio/controller/carousel_controller.dart';
 
@@ -42,11 +43,17 @@ class CarouselDisplayImage extends StatelessWidget {
               child: ClipRect(
                 child: Align(
                   alignment: Alignment.topCenter,
-                  child: Image.network(
-                    provider.currentImage,
-                    loadingBuilder: (context, child, loadingProgress) {
-                      if (loadingProgress == null) return child;
-                      return const Center(child: CircularProgressIndicator());
+                  child: PortfolioImage(
+                    url: provider.currentImage,
+                    fullResolution: true,
+                    priority: true,
+                    width: displayImageWidth,
+                    onTapPosition: (x, width) {
+                      if (x < arrowTapArea) {
+                        provider.goToPrevious();
+                      } else if (x > width - arrowTapArea) {
+                        provider.goToNext();
+                      }
                     },
                     key: ValueKey(provider.currentImage),
                     height: displayImageHeight,
@@ -54,27 +61,6 @@ class CarouselDisplayImage extends StatelessWidget {
                   ),
                 ),
               ),
-            ),
-          ),
-
-          Positioned(
-            left: 0,
-            top: 0,
-            bottom: 0,
-            child: GestureDetector(
-              behavior: HitTestBehavior.translucent,
-              onTap: provider.goToPrevious,
-              child: SizedBox(width: arrowTapArea),
-            ),
-          ),
-          Positioned(
-            right: 0,
-            top: 0,
-            bottom: 0,
-            child: GestureDetector(
-              behavior: HitTestBehavior.translucent,
-              onTap: provider.goToNext,
-              child: SizedBox(width: arrowTapArea),
             ),
           ),
         ],

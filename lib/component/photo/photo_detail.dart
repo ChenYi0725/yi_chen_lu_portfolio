@@ -30,6 +30,9 @@ class PhotoDetail extends StatelessWidget {
                       if (photo.coverImagePath.trim().isNotEmpty)
                         photo.coverImagePath,
                     ],
+              thumbnailList: photo.contentImages.isNotEmpty
+                  ? photo.contentThumbnails
+                  : [photo.coverThumbnailUrl ?? ""],
               title: photo.title,
               detailContent: photo.description,
             ),

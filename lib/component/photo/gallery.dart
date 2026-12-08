@@ -93,35 +93,34 @@ class _GalleryState extends State<Gallery> with TickerProviderStateMixin {
                   }
 
                   int actualIndex = i + j;
-                  return GestureDetector(
-                    onTap: () async {
-                      final photo = widget.photoList[actualIndex];
+                  return Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Container(
+                      color: Colors.grey[700],
+                      height: photoHeight,
+                      width: photoWidth,
+                      child: AnimatedPhoto(
+                        photo: widget.photoList[actualIndex],
+                        priority: rowIndex == 0,
+                        onTap: () async {
+                          final photo = widget.photoList[actualIndex];
 
-                      if (photo.url != null && photo.url!.isNotEmpty) {
-                        final uri = Uri.parse(photo.url!);
+                          if (photo.url != null && photo.url!.isNotEmpty) {
+                            final uri = Uri.parse(photo.url!);
 
-                        await launchUrl(
-                          uri,
-                          mode: LaunchMode.externalApplication,
-                          webOnlyWindowName: '_self',
-                        );
+                            await launchUrl(
+                              uri,
+                              mode: LaunchMode.externalApplication,
+                              webOnlyWindowName: '_self',
+                            );
 
-                        return;
-                      }
+                            return;
+                          }
 
-                      if (!widget.linksOnly) {
-                        _controller.toggle(index: actualIndex, row: i);
-                      }
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Container(
-                        color: Colors.grey[700],
-                        height: photoHeight,
-                        width: photoWidth,
-                        child: AnimatedPhoto(
-                          photo: widget.photoList[actualIndex],
-                        ),
+                          if (!widget.linksOnly) {
+                            _controller.toggle(index: actualIndex, row: i);
+                          }
+                        },
                       ),
                     ),
                   );

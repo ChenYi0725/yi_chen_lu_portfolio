@@ -1,9 +1,11 @@
 import 'dart:math';
+import 'portfolio_image.dart';
 import 'package:flutter/material.dart';
 import '../../controller/carousel_controller.dart';
 
 class CarouselThumbnail extends StatelessWidget {
   final List<String> imageList;
+  final List<String> thumbnailList;
   final CarouselProvider provider;
   final double thumbnailWidth;
   final double thumbnailHeight;
@@ -12,6 +14,7 @@ class CarouselThumbnail extends StatelessWidget {
   const CarouselThumbnail({
     super.key,
     required this.imageList,
+    this.thumbnailList = const [],
     required this.thumbnailWidth,
     required this.thumbnailHeight,
     required this.screenWidth,
@@ -61,51 +64,28 @@ class CarouselThumbnail extends StatelessWidget {
                       return SizedBox(width: thumbnailWidth);
                     }
 
-                    return GestureDetector(
-                      onTap: () => provider.goToIndex(index),
-                      child: Container(
+                    return Container(
+                      width: thumbnailWidth,
+                      height: thumbnailHeight,
+                      margin: const EdgeInsets.symmetric(horizontal: 2),
+                      decoration: BoxDecoration(
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.15),
+                            offset: const Offset(1, 1),
+                          ),
+                        ],
+                      ),
+                      child: PortfolioImage(
+                        url: imageList[index],
+                        thumbnailUrl: index < thumbnailList.length
+                            ? thumbnailList[index]
+                            : null,
+                        onTap: () => provider.goToIndex(index),
+                        selected: index == provider.currentIndex,
                         width: thumbnailWidth,
                         height: thumbnailHeight,
-                        margin: const EdgeInsets.symmetric(horizontal: 2),
-                        decoration: BoxDecoration(
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.15),
-                              offset: const Offset(1, 1),
-                            ),
-                          ],
-                        ),
-                        child: Stack(
-                          children: [
-                            Image.network(
-                              imageList[index],
-                              width: thumbnailWidth,
-                              height: thumbnailHeight,
-                              fit: BoxFit.cover,
-                              loadingBuilder:
-                                  (context, child, loadingProgress) {
-                                    if (loadingProgress == null) return child;
-                                    return const Center(
-                                      child: CircularProgressIndicator(
-                                        color: Colors.white,
-                                      ),
-                                    );
-                                  },
-                            ),
-                            if (index == provider.currentIndex)
-                              Positioned.fill(
-                                child: Container(
-                                  // color: Colors.white.withOpacity(0.7),
-                                  decoration: BoxDecoration(
-                                    border: Border.all(
-                                      width: 2,
-                                      color: Colors.grey,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
+                        fit: BoxFit.cover,
                       ),
                     );
                   },

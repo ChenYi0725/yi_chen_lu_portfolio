@@ -35,13 +35,7 @@ class _HomePageState extends State<HomePage> {
     _timer = Timer.periodic(const Duration(seconds: 4), (timer) {
       if (!mounted || photoCount == 0) return;
 
-      // ⭐ 先預載下一張
       final nextIndex = (_currentIndex + 1) % photoCount;
-      final provider = Provider.of<CoverProvider>(context, listen: false);
-
-      // 預載下一張，稍微等一下再切換
-      provider.preloadImages(nextIndex, context);
-
       Future.delayed(const Duration(milliseconds: 200), () {
         if (!mounted) return;
         setState(() {
