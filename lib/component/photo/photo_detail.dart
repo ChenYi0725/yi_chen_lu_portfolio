@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../constant.dart';
 import 'carousel.dart';
 import '../../model/photo_model.dart';
 import 'gallery.dart';
@@ -25,7 +24,12 @@ class PhotoDetail extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(color: detailColor),
             child: Carousel(
-              imageList: photo.contentImages,
+              imageList: photo.contentImages.isNotEmpty
+                  ? photo.contentImages
+                  : [
+                      if (photo.coverImagePath.trim().isNotEmpty)
+                        photo.coverImagePath,
+                    ],
               title: photo.title,
               detailContent: photo.description,
             ),

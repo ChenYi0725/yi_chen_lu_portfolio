@@ -30,6 +30,7 @@ class Carousel extends StatelessWidget {
     double displayImageHeight = screenWidth * 0.3;
     double arrowTapArea = screenWidth < 600 ? 48 : 80;
     return ChangeNotifierProvider<CarouselProvider>(
+      key: ValueKey(Object.hashAll(imageList)),
       create: (_) => CarouselProvider(imageList),
       child: Consumer<CarouselProvider>(
         builder: (context, provider, _) {

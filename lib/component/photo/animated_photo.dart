@@ -56,31 +56,41 @@ class _AnimatedPhotoState extends State<AnimatedPhoto> {
       child: Stack(
         children: [
           Positioned.fill(
-            child: Image.network(
-              widget.photo.coverImagePath,
-              fit: BoxFit.cover,
-              width: double.infinity,
-              height: double.infinity,
-              cacheWidth: 800,
-              gaplessPlayback: true,
-              loadingBuilder: (context, child, loadingProgress) {
-                if (loadingProgress == null) {
-                  return child;
-                }
+            child: widget.photo.coverImagePath.trim().isEmpty
+                ? Container(
+                    color: Colors.grey[700],
+                    alignment: Alignment.center,
+                    child: Text(
+                      'up coming',
+                      style: animatedPhotoStyle,
+                      textAlign: TextAlign.center,
+                    ),
+                  )
+                : Image.network(
+                    widget.photo.coverImagePath,
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                    height: double.infinity,
+                    cacheWidth: 800,
+                    gaplessPlayback: true,
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) {
+                        return child;
+                      }
 
-                return Container(color: Colors.grey[700]);
-              },
-              errorBuilder: (context, error, stackTrace) {
-                return Container(
-                  color: Colors.grey[700],
-                  alignment: Alignment.center,
-                  child: const Icon(
-                    Icons.broken_image_outlined,
-                    color: Colors.white,
+                      return Container(color: Colors.grey[700]);
+                    },
+                    errorBuilder: (context, error, stackTrace) {
+                      return Container(
+                        color: Colors.grey[700],
+                        alignment: Alignment.center,
+                        child: const Icon(
+                          Icons.broken_image_outlined,
+                          color: Colors.white,
+                        ),
+                      );
+                    },
                   ),
-                );
-              },
-            ),
           ),
 
           Positioned.fill(

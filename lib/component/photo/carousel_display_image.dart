@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:yi_chen_lu_protfolio/controller/carousel_controller.dart';
 
 class CarouselDisplayImage extends StatelessWidget {
@@ -15,6 +16,14 @@ class CarouselDisplayImage extends StatelessWidget {
   final double arrowTapArea;
   @override
   Widget build(BuildContext context) {
+    if (provider.images.isEmpty) {
+      return Center(
+        child: Text(
+          'up coming',
+          style: GoogleFonts.reemKufi(color: Colors.white, fontSize: 48),
+        ),
+      );
+    }
     return Center(
       child: Stack(
         alignment: Alignment.center,
