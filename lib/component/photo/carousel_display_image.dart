@@ -57,7 +57,7 @@ class CarouselDisplayImage extends StatelessWidget {
                     },
                     key: ValueKey(provider.currentImage),
                     height: displayImageHeight,
-                    fit: BoxFit.fitWidth,
+                    fit: BoxFit.contain,
                   ),
                 ),
               ),
