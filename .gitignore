@@ -32,7 +32,7 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 # Build outputs are generated during development or deployment.
-/build/
+#/build/
 
 # Local verification artifacts and deployment metadata
 /.artifacts/
