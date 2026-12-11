@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:yi_chen_lu_protfolio/page/about_page.dart';
 import 'package:yi_chen_lu_protfolio/page/assistant_page.dart';
@@ -9,16 +10,22 @@ import 'package:yi_chen_lu_protfolio/page/paperwork_page.dart';
 import 'package:yi_chen_lu_protfolio/page/resume_page.dart';
 import 'package:yi_chen_lu_protfolio/page/theatre_page.dart';
 
+GoRoute _noTransitionRoute(String path, WidgetBuilder builder) => GoRoute(
+  path: path,
+  pageBuilder: (context, state) =>
+      NoTransitionPage<void>(key: state.pageKey, child: builder(context)),
+);
+
 final GoRouter router = GoRouter(
   routes: [
-    GoRoute(path: '/', builder: (context, state) => HomePageWrapper()),
-    GoRoute(path: '/theatre', builder: (context, state) => TheatrePage()),
-    GoRoute(path: '/opera', builder: (context, state) => OperaPage()),
-    GoRoute(path: '/dance', builder: (context, state) => DancePage()),
-    GoRoute(path: '/assistant', builder: (context, state) => AssistantPage()),
-    GoRoute(path: '/paperwork', builder: (context, state) => PaperworkPage()),
-    GoRoute(path: '/about', builder: (context, state) => AboutPage()),
-    GoRoute(path: '/contact', builder: (context, state) => ContactPage()),
-    GoRoute(path: '/resume', builder: (context, state) => ResumePage()),
+    _noTransitionRoute('/', (context) => HomePageWrapper()),
+    _noTransitionRoute('/theatre', (context) => TheatrePage()),
+    _noTransitionRoute('/opera', (context) => OperaPage()),
+    _noTransitionRoute('/dance', (context) => DancePage()),
+    _noTransitionRoute('/assistant', (context) => AssistantPage()),
+    _noTransitionRoute('/paperwork', (context) => PaperworkPage()),
+    _noTransitionRoute('/about', (context) => AboutPage()),
+    _noTransitionRoute('/contact', (context) => ContactPage()),
+    _noTransitionRoute('/resume', (context) => ResumePage()),
   ],
 );

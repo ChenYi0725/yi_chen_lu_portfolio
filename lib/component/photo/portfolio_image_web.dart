@@ -1,7 +1,9 @@
 import 'dart:js_interop';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:web/web.dart' as web;
 import 'image_source.dart';
+import 'upcoming_placeholder.dart';
 
 /// A real DOM image: browser caching, cross-origin display and native menus.
 class PortfolioImage extends StatefulWidget {
@@ -36,6 +38,7 @@ class PortfolioImage extends StatefulWidget {
 
 class _PortfolioImageState extends State<PortfolioImage> {
   web.IntersectionObserver? _observer;
+  web.ResizeObserver? _placeholderObserver;
   web.HTMLDivElement? _root;
   final List<(web.EventTarget, String, JSFunction)> _listeners = [];
 
@@ -52,6 +55,8 @@ class _PortfolioImageState extends State<PortfolioImage> {
   void _clean() {
     _observer?.disconnect();
     _observer = null;
+    _placeholderObserver?.disconnect();
+    _placeholderObserver = null;
     for (final (target, type, listener) in _listeners) {
       target.removeEventListener(type, listener);
     }
@@ -90,10 +95,40 @@ class _PortfolioImageState extends State<PortfolioImage> {
     );
     root.style.backgroundColor = source.isEmpty ? '#616161' : 'transparent';
     final status = web.HTMLSpanElement()
-      ..textContent = source.isEmpty ? 'up coming' : '';
+      ..textContent = source.isEmpty ? upcomingLabel : '';
     status.style.cssText =
         'pointer-events:none;font:24px "Reem Kufi",sans-serif;';
     root.append(status);
+    if (source.isEmpty) {
+      status.style.whiteSpace = 'nowrap';
+      status.style.flexShrink = '0';
+      status.style.lineHeight = '1';
+      void fitPlaceholder() {
+        if (root.clientWidth <= 0 || root.clientHeight <= 0) return;
+        status.style.fontSize = '100px';
+        final textWidth = status.offsetWidth;
+        final textHeight = status.offsetHeight;
+        if (textWidth <= 0 || textHeight <= 0) return;
+        final available = 1 - upcomingPaddingFraction * 2;
+        final scale = math.min(
+          root.clientWidth * available / textWidth,
+          root.clientHeight * available / textHeight,
+        );
+        status.style.fontSize = '${100 * scale}px';
+      }
+
+      _placeholderObserver = web.ResizeObserver(
+        ((
+              JSArray<web.ResizeObserverEntry> entries,
+              web.ResizeObserver observer,
+            ) {
+              fitPlaceholder();
+            })
+            .toJS,
+      )..observe(root);
+      _listen(web.document.fonts, 'loadingdone', (_) => fitPlaceholder());
+      fitPlaceholder();
+    }
     if (source.isNotEmpty) {
       final img = web.HTMLImageElement()..alt = widget.alt;
       img.setAttribute('data-portfolio-image', 'true');

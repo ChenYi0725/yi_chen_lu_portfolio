@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'image_source.dart';
+import 'upcoming_placeholder.dart';
 
 class PortfolioImage extends StatelessWidget {
   const PortfolioImage({
@@ -41,12 +42,7 @@ class PortfolioImage extends StatelessWidget {
             onTapPosition?.call(details.localPosition.dx, constraints.maxWidth);
           },
           child: source.isEmpty
-              ? const Center(
-                  child: Text(
-                    'up coming',
-                    style: TextStyle(color: Colors.white, fontSize: 24),
-                  ),
-                )
+              ? const UpcomingPlaceholder()
               : Image.network(
                   source,
                   fit: fit,

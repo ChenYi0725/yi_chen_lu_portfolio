@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'portfolio_image.dart';
 import '../../utils/image_url.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'upcoming_placeholder.dart';
 import 'package:yi_chen_lu_protfolio/controller/carousel_controller.dart';
 
 class CarouselDisplayImage extends StatelessWidget {
@@ -19,11 +19,10 @@ class CarouselDisplayImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (provider.images.isEmpty) {
-      return Center(
-        child: Text(
-          'up coming',
-          style: GoogleFonts.reemKufi(color: Colors.white, fontSize: 48),
-        ),
+      return SizedBox(
+        width: displayImageWidth,
+        height: displayImageHeight,
+        child: const UpcomingPlaceholder(),
       );
     }
     return Center(
