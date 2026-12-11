@@ -31,7 +31,19 @@ migrate_working_dir/
 .flutter-plugins-dependencies
 .pub-cache/
 .pub/
-#/build/
+# Build outputs are generated during development or deployment.
+/build/
+
+# Local verification artifacts and deployment metadata
+/.artifacts/
+/.vercel/
+/coverage/
+**/__pycache__/
+
+# Local environment values
+.env
+.env.*
+!.env.example
 
 # Symbolication related
 app.*.symbols

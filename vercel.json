@@ -4,14 +4,9 @@
     {
       "src": "build/web/**",
       "use": "@vercel/static"
-    },
-    {
-      "src": "api/**/*.ts",
-      "use": "@vercel/node"
     }
   ],
   "routes": [
-    { "src": "/api/(.*)", "dest": "/api/$1" },
     { "src": "/assets/(.*)", "dest": "build/web/assets/$1" },
     { "src": "/favicon.png", "dest": "build/web/favicon.png" },
     { "src": "/manifest.json", "dest": "build/web/manifest.json" },

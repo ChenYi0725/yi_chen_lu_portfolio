@@ -6,6 +6,7 @@ import '../constant.dart';
 import '../provider/contact_and_about_provider.dart';
 import '../provider/responsive_provider.dart';
 import '../url.dart';
+import '../component/photo/portfolio_image.dart';
 import '../utils/image_url.dart';
 
 class AboutPage extends StatelessWidget {
@@ -35,11 +36,14 @@ class AboutPage extends StatelessWidget {
                         Expanded(
                           child: Padding(
                             padding: const EdgeInsets.all(8),
-                            child: Image.network(
-                              imageUrlFor(
+                            child: PortfolioImage(
+                              url: imageUrlFor(
                                 provider.aboutImageUrl,
                                 ImageUsage.about,
                               ),
+                              priority: true,
+                              fit: BoxFit.contain,
+                              alt: 'Yi-Chen Lu',
                             ),
                           ),
                         ),

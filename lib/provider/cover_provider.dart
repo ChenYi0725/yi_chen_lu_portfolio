@@ -1,8 +1,8 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import '../component/photo/portfolio_image.dart';
+import '../utils/image_url.dart';
 import 'package:csv/csv.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import '../utils/image_url.dart';
 
 class CoverProvider extends ChangeNotifier {
   List<String> _photoUrls = [];
@@ -12,9 +12,6 @@ class CoverProvider extends ChangeNotifier {
 
   static const int _maxAttempts = 4;
   static const Duration _requestTimeout = Duration(seconds: 12);
-
-  // ⭐ 預載範圍：當前圖片的前後各 3 張
-  static const int _preloadRange = 3;
 
   List<String> get photoUrls => _photoUrls;
   bool get isLoading => _isLoading;
@@ -28,77 +25,12 @@ class CoverProvider extends ChangeNotifier {
     }
 
     final url = imageUrlFor(_photoUrls[index], ImageUsage.homeCover);
-    return CachedNetworkImage(
-      imageUrl: url,
+    return PortfolioImage(
+      url: url,
+      priority: true,
       fit: BoxFit.cover,
-      fadeInDuration: const Duration(milliseconds: 500),
-      fadeOutDuration: const Duration(milliseconds: 500),
-
-      memCacheWidth: 800,
-      memCacheHeight: 600,
-      maxHeightDiskCache: 2400,
-      maxWidthDiskCache: 2400,
-
-      placeholder: (context, url) => Container(
-        color: Colors.grey[900],
-        child: const Center(
-          child: CircularProgressIndicator(color: Colors.white),
-        ),
-      ),
-      errorWidget: (context, url, error) {
-        debugPrint('Failed to load: $url');
-
-        // ⭐ 出錯時重新嘗試用 Image.network
-        return Image.network(
-          url,
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) {
-            return Container(
-              color: Colors.grey[900],
-              child: const Icon(
-                Icons.broken_image,
-                color: Colors.white54,
-                size: 48,
-              ),
-            );
-          },
-          loadingBuilder: (context, child, loadingProgress) {
-            if (loadingProgress == null) return child;
-            return Container(
-              color: Colors.grey[900],
-              child: const Center(
-                child: CircularProgressIndicator(color: Colors.white),
-              ),
-            );
-          },
-        );
-      },
+      alt: 'Lighting design portfolio',
     );
-  }
-
-  void preloadImages(int currentIndex, BuildContext context) {
-    if (_photoUrls.isEmpty) return;
-
-    final startIndex = (currentIndex).clamp(0, _photoUrls.length - 1);
-    final endIndex = (currentIndex + _preloadRange).clamp(
-      0,
-      _photoUrls.length - 1,
-    );
-
-    for (int i = startIndex; i <= endIndex; i++) {
-      if (i == currentIndex) continue;
-
-      final imageProvider = CachedNetworkImageProvider(
-        imageUrlFor(_photoUrls[i], ImageUsage.homeCover),
-        maxWidth: 1200,
-        maxHeight: 800,
-      );
-
-      precacheImage(imageProvider, context).catchError((error) {
-        debugPrint('Preload failed for index $i: $error');
-        return null;
-      });
-    }
   }
 
   Future<void> loadPhotos(String csvUrl, BuildContext context) async {
@@ -129,9 +61,6 @@ class CoverProvider extends ChangeNotifier {
         _photoUrls = photoUrls;
         _isLoading = false;
         notifyListeners();
-        if (context.mounted) {
-          preloadImages(0, context);
-        }
         return;
       } catch (error) {
         lastError = error;

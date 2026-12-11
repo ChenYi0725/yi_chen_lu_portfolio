@@ -64,7 +64,17 @@ class GalleryProvider extends ChangeNotifier {
                     title: data[0].toString(),
                     description: data[1].toString(),
                     coverImagePath: data[2].toString().trim(),
-                    contentImages: data[3]
+                    coverThumbnailUrl: data.length > 4
+                        ? data[4].toString().trim()
+                        : null,
+                    contentThumbnails: data.length > 5
+                        ? data[5]
+                              .toString()
+                              .split(',')
+                              .map((e) => e.trim())
+                              .toList()
+                        : const [],
+                    contentImages: (data.length > 3 ? data[3] : '')
                         .toString()
                         .split(',')
                         .map((e) => e.trim())
@@ -77,6 +87,9 @@ class GalleryProvider extends ChangeNotifier {
                     title: data[0].toString(),
                     coverImagePath: data[1].toString().trim(),
                     description: '',
+                    coverThumbnailUrl: data.length > 3
+                        ? data[3].toString().trim()
+                        : null,
                     url: data.length > 2 ? data[2].toString().trim() : null,
                   );
               }

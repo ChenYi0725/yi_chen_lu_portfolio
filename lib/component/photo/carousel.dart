@@ -8,11 +8,13 @@ import 'carousel_thumbnail.dart';
 
 class Carousel extends StatelessWidget {
   final List<String> imageList;
+  final List<String> thumbnailList;
   final String title;
   final String detailContent;
   const Carousel({
     super.key,
     required this.imageList,
+    this.thumbnailList = const [],
     required this.title,
     required this.detailContent,
   });
@@ -37,6 +39,7 @@ class Carousel extends StatelessWidget {
           return isMobile
               ? MobileCarousel(
                   imageList: imageList,
+                  thumbnailList: thumbnailList,
                   title: title,
                   detailContent: detailContent,
                   thumbnailWidth: screenWidth * 0.12,
@@ -49,6 +52,7 @@ class Carousel extends StatelessWidget {
                 )
               : NormalCarousel(
                   imageList: imageList,
+                  thumbnailList: thumbnailList,
                   title: title,
                   detailContent: detailContent,
                   thumbnailWidth: thumbnailWidth,
@@ -69,6 +73,7 @@ class MobileCarousel extends StatelessWidget {
   const MobileCarousel({
     super.key,
     required this.imageList,
+    this.thumbnailList = const [],
     required this.title,
     required this.detailContent,
     required this.provider,
@@ -80,6 +85,7 @@ class MobileCarousel extends StatelessWidget {
     required this.screenWidth,
   });
   final List<String> imageList;
+  final List<String> thumbnailList;
   final String title;
   final String detailContent;
   final CarouselProvider provider;
@@ -118,6 +124,7 @@ class MobileCarousel extends StatelessWidget {
             // 縮圖區域
             CarouselThumbnail(
               imageList: imageList,
+              thumbnailList: thumbnailList,
               provider: provider,
               thumbnailWidth: thumbnailWidth,
               thumbnailHeight: thumbnailHeight,
@@ -134,6 +141,7 @@ class NormalCarousel extends StatelessWidget {
   const NormalCarousel({
     super.key,
     required this.imageList,
+    this.thumbnailList = const [],
     required this.title,
     required this.detailContent,
     required this.provider,
@@ -145,6 +153,7 @@ class NormalCarousel extends StatelessWidget {
     required this.screenWidth,
   });
   final List<String> imageList;
+  final List<String> thumbnailList;
   final String title;
   final String detailContent;
   final CarouselProvider provider;
@@ -192,6 +201,7 @@ class NormalCarousel extends StatelessWidget {
                   // 縮圖區域
                   CarouselThumbnail(
                     imageList: imageList,
+                    thumbnailList: thumbnailList,
                     provider: provider,
 
                     thumbnailWidth: thumbnailWidth,
