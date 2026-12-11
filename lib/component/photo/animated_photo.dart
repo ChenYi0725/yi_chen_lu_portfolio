@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:yi_chen_lu_protfolio/constant.dart';
 import 'package:yi_chen_lu_protfolio/model/photo_model.dart';
+import '../../utils/image_url.dart';
 
 class AnimatedPhoto extends StatefulWidget {
   final Photo photo;
@@ -67,7 +68,10 @@ class _AnimatedPhotoState extends State<AnimatedPhoto> {
                     ),
                   )
                 : Image.network(
-                    widget.photo.coverImagePath,
+                    imageUrlFor(
+                      widget.photo.coverImagePath,
+                      ImageUsage.projectCover,
+                    ),
                     fit: BoxFit.cover,
                     width: double.infinity,
                     height: double.infinity,

@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:csv/csv.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import '../utils/image_url.dart';
 
 class CoverProvider extends ChangeNotifier {
   List<String> _photoUrls = [];
@@ -26,7 +27,7 @@ class CoverProvider extends ChangeNotifier {
       return Container(color: Colors.grey[900]);
     }
 
-    final url = _photoUrls[index];
+    final url = imageUrlFor(_photoUrls[index], ImageUsage.homeCover);
     return CachedNetworkImage(
       imageUrl: url,
       fit: BoxFit.cover,
@@ -88,7 +89,7 @@ class CoverProvider extends ChangeNotifier {
       if (i == currentIndex) continue;
 
       final imageProvider = CachedNetworkImageProvider(
-        _photoUrls[i],
+        imageUrlFor(_photoUrls[i], ImageUsage.homeCover),
         maxWidth: 1200,
         maxHeight: 800,
       );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:yi_chen_lu_protfolio/controller/carousel_controller.dart';
+import '../../utils/image_url.dart';
 
 class CarouselDisplayImage extends StatelessWidget {
   const CarouselDisplayImage({
@@ -43,7 +44,7 @@ class CarouselDisplayImage extends StatelessWidget {
                 child: Align(
                   alignment: Alignment.topCenter,
                   child: Image.network(
-                    provider.currentImage,
+                    imageUrlFor(provider.currentImage, ImageUsage.content),
                     loadingBuilder: (context, child, loadingProgress) {
                       if (loadingProgress == null) return child;
                       return const Center(child: CircularProgressIndicator());

@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import '../../controller/carousel_controller.dart';
+import '../../utils/image_url.dart';
 
 class CarouselThumbnail extends StatelessWidget {
   final List<String> imageList;
@@ -78,7 +79,10 @@ class CarouselThumbnail extends StatelessWidget {
                         child: Stack(
                           children: [
                             Image.network(
-                              imageList[index],
+                              imageUrlFor(
+                                imageList[index],
+                                ImageUsage.thumbnail,
+                              ),
                               width: thumbnailWidth,
                               height: thumbnailHeight,
                               fit: BoxFit.cover,
